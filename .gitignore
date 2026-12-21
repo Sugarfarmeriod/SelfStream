@@ -12,3 +12,10 @@
 !/studio/*.cs
 !/studio/Studio.xaml
 !/studio/build.ps1
+!/docs/
+!/docs/deploy.md
+!/docs/assets/
+!/docs/assets/desktop.png
+!/docs/assets/host.png
+!/docs/assets/mobile.png
+!/docs/assets/watch.gif
