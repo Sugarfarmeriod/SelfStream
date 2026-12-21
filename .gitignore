@@ -1,0 +1,14 @@
+*
+!/.gitignore
+!/README.md
+!/NOTICE.md
+!/requirements.txt
+!/connection.example.json
+!/index.html
+!/server.py
+!/setup_room.py
+!/ticket.py
+!/studio/
+!/studio/*.cs
+!/studio/Studio.xaml
+!/studio/build.ps1

@@ -1,0 +1,459 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:wfi="clr-namespace:System.Windows.Forms.Integration;assembly=WindowsFormsIntegration"
+ Title="SelfStream" Width="1160" Height="760" MinWidth="930" MinHeight="645" WindowStartupLocation="CenterScreen" FontFamily="Microsoft YaHei UI" FontSize="14" Foreground="#F6FAFF" Background="#070D19">
+ <Window.Resources>
+  <SolidColorBrush x:Key="Muted" Color="#C3D4EC"/>
+  <LinearGradientBrush x:Key="Ice" StartPoint="0,0" EndPoint=".85,1">
+   <GradientStop Color="#44D8F6FF" Offset="0"/>
+   <GradientStop Color="#1F76B4DC" Offset=".22"/>
+   <GradientStop Color="#48101C33" Offset=".68"/>
+   <GradientStop Color="#34565EB6" Offset="1"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="IceSoft" StartPoint="0,0" EndPoint="1,1">
+   <GradientStop Color="#36D4F4FF" Offset="0"/>
+   <GradientStop Color="#28162540" Offset=".55"/>
+   <GradientStop Color="#2E5162A6" Offset="1"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Edge" StartPoint="0,0" EndPoint=".82,1">
+   <GradientStop Color="#CCFFFFFF" Offset="0"/>
+   <GradientStop Color="#669CE6FF" Offset=".28"/>
+   <GradientStop Color="#2B6A82AC" Offset=".66"/>
+   <GradientStop Color="#9CB3B8FF" Offset="1"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="EdgeSubtle" StartPoint="0,0" EndPoint="1,1">
+   <GradientStop Color="#99FFFFFF" Offset="0"/>
+   <GradientStop Color="#3389C8F0" Offset=".45"/>
+   <GradientStop Color="#669AA6EC" Offset="1"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="TopGlint" StartPoint="0,0" EndPoint="0,1">
+   <GradientStop Color="#3CFFFFFF" Offset="0"/>
+   <GradientStop Color="#0DFFFFFF" Offset=".14"/>
+   <GradientStop Color="#00FFFFFF" Offset=".45"/>
+   <GradientStop Color="#189CE2FF" Offset="1"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="AccentLime" StartPoint="0,0" EndPoint="1,1">
+   <GradientStop Color="#E6FFBD" Offset="0"/>
+   <GradientStop Color="#B8FA7C" Offset=".55"/>
+   <GradientStop Color="#8EF3BC" Offset="1"/>
+  </LinearGradientBrush>
+  <Style x:Key="Card" TargetType="Border">
+   <Setter Property="Background" Value="{StaticResource Ice}"/>
+   <Setter Property="BorderBrush" Value="{StaticResource Edge}"/>
+   <Setter Property="BorderThickness" Value="1.15"/>
+   <Setter Property="CornerRadius" Value="24"/>
+   <Setter Property="Padding" Value="16"/>
+  </Style>
+  <Style x:Key="Capsule" TargetType="Border">
+   <Setter Property="Background" Value="{StaticResource IceSoft}"/>
+   <Setter Property="BorderBrush" Value="{StaticResource EdgeSubtle}"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="CornerRadius" Value="20"/>
+  </Style>
+  <Style TargetType="Button">
+   <Setter Property="Foreground" Value="#F7FBFF"/>
+   <Setter Property="Background" Value="#3D6786AD"/>
+   <Setter Property="Padding" Value="15,8"/>
+   <Setter Property="MinHeight" Value="38"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Grid x:Name="root">
+       <Border x:Name="bg" CornerRadius="14" Background="{TemplateBinding Background}" BorderThickness="1" BorderBrush="{StaticResource EdgeSubtle}"/>
+       <Border CornerRadius="14" x:Name="shine" Background="{StaticResource TopGlint}"/>
+       <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+      </Grid>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Setter TargetName="bg" Property="BorderBrush" Value="{StaticResource Edge}"/>
+        <Setter TargetName="shine" Property="Background" Value="#38D4F8FF"/>
+       </Trigger>
+       <Trigger Property="IsPressed" Value="True">
+        <Setter TargetName="shine" Property="Background" Value="#420B172B"/>
+        <Setter TargetName="root" Property="RenderTransform">
+         <Setter.Value><ScaleTransform ScaleX="0.985" ScaleY="0.985" CenterX="40" CenterY="18"/></Setter.Value>
+        </Setter>
+       </Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="TextBox">
+   <Setter Property="Background" Value="#5C0B1528"/>
+   <Setter Property="Foreground" Value="#FAFCFF"/>
+   <Setter Property="CaretBrush" Value="#C8FF8A"/>
+   <Setter Property="SelectionBrush" Value="#66A6F5FF"/>
+   <Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="BorderBrush" Value="{StaticResource EdgeSubtle}"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Padding" Value="11,6"/>
+   <Setter Property="Height" Value="38"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="TextBox">
+      <Border x:Name="frame" CornerRadius="13" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+       <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsKeyboardFocused" Value="True">
+        <Setter TargetName="frame" Property="BorderBrush" Value="#CCBEFF88"/>
+        <Setter TargetName="frame" Property="Background" Value="#7A0B172E"/>
+       </Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.48"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="CheckBox">
+   <Setter Property="Foreground" Value="#F5F9FF"/>
+   <Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="CheckBox">
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+       <Border x:Name="box" Width="20" Height="20" CornerRadius="7" Background="#4C0E1D34" BorderBrush="{StaticResource EdgeSubtle}" BorderThickness="1.1" Margin="0,0,8,0">
+        <Path x:Name="mark" Data="M 4.5,10 L 8.5,14 L 15.5,6" Stroke="#102116" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed"/>
+       </Border>
+       <ContentPresenter VerticalAlignment="Center"/>
+      </StackPanel>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsChecked" Value="True">
+        <Setter TargetName="box" Property="Background" Value="{StaticResource AccentLime}"/>
+        <Setter TargetName="box" Property="BorderBrush" Value="#E6FFFFFF"/>
+        <Setter TargetName="mark" Property="Visibility" Value="Visible"/>
+       </Trigger>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Setter TargetName="box" Property="BorderBrush" Value="{StaticResource Edge}"/>
+       </Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="ComboBoxItem">
+   <Setter Property="Foreground" Value="#F2F7FF"/>
+   <Setter Property="Padding" Value="11,8"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="ComboBoxItem">
+      <Border x:Name="itemBg" CornerRadius="10" Background="Transparent" Margin="4,2" Padding="{TemplateBinding Padding}">
+       <ContentPresenter/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsHighlighted" Value="True">
+        <Setter TargetName="itemBg" Property="Background" Value="#4878C6F0"/>
+       </Trigger>
+       <Trigger Property="IsSelected" Value="True">
+        <Setter TargetName="itemBg" Property="Background" Value="#5C9BF28E"/>
+        <Setter Property="Foreground" Value="#FFFFFF"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+       </Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="ComboBox">
+   <Setter Property="Foreground" Value="#F6FAFF"/>
+   <Setter Property="Background" Value="#54112039"/>
+   <Setter Property="BorderBrush" Value="{StaticResource EdgeSubtle}"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Padding" Value="10,4"/>
+   <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+   <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="ComboBox">
+      <Grid>
+       <ToggleButton x:Name="toggle" Focusable="False" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" ClickMode="Press" Cursor="Hand">
+        <ToggleButton.Template>
+         <ControlTemplate TargetType="ToggleButton">
+          <Border x:Name="shell" CornerRadius="12" Background="{Binding Background, RelativeSource={RelativeSource AncestorType=ComboBox}}" BorderBrush="{Binding BorderBrush, RelativeSource={RelativeSource AncestorType=ComboBox}}" BorderThickness="1">
+           <Grid>
+            <Border CornerRadius="12" Background="{StaticResource TopGlint}" IsHitTestVisible="False"/>
+            <Path Data="M 0,0 L 4.5,5 L 9,0" Stroke="#D4ECFF" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0"/>
+           </Grid>
+          </Border>
+          <ControlTemplate.Triggers>
+           <Trigger Property="IsMouseOver" Value="True">
+            <Setter TargetName="shell" Property="BorderBrush" Value="{StaticResource Edge}"/>
+            <Setter TargetName="shell" Property="Background" Value="#6B193052"/>
+           </Trigger>
+           <Trigger Property="IsChecked" Value="True">
+            <Setter TargetName="shell" Property="BorderBrush" Value="#CCBEFF88"/>
+           </Trigger>
+          </ControlTemplate.Triggers>
+         </ControlTemplate>
+        </ToggleButton.Template>
+       </ToggleButton>
+       <ContentPresenter x:Name="content" IsHitTestVisible="False" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}" Margin="11,0,30,0" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+       <TextBox x:Name="PART_EditableTextBox" Visibility="Hidden" Background="Transparent" BorderThickness="0" Foreground="#F6FAFF" CaretBrush="#C8FF8A" Margin="6,0,28,0" Padding="4,0" Height="Auto" VerticalAlignment="Center">
+        <TextBox.Template>
+         <ControlTemplate TargetType="TextBox">
+          <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center"/>
+         </ControlTemplate>
+        </TextBox.Template>
+       </TextBox>
+       <Popup x:Name="Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade" VerticalOffset="4">
+        <Grid MinWidth="{TemplateBinding ActualWidth}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
+         <Border CornerRadius="15" Background="#EA0E1A2F" BorderBrush="{StaticResource Edge}" BorderThickness="1.1" Padding="2,4">
+          <Border.Effect><DropShadowEffect Color="#02060F" BlurRadius="22" ShadowDepth="6" Opacity="0.62"/></Border.Effect>
+          <ScrollViewer SnapsToDevicePixels="True">
+           <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained"/>
+          </ScrollViewer>
+         </Border>
+        </Grid>
+       </Popup>
+      </Grid>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsEditable" Value="True">
+        <Setter TargetName="PART_EditableTextBox" Property="Visibility" Value="Visible"/>
+        <Setter TargetName="content" Property="Visibility" Value="Hidden"/>
+       </Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.48"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="Slider">
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Slider">
+      <Grid VerticalAlignment="Center" Height="22">
+       <Border Height="6" CornerRadius="3" Background="#52162742" BorderBrush="#48A8DCFF" BorderThickness="0.8"/>
+       <Track x:Name="PART_Track">
+        <Track.DecreaseRepeatButton>
+         <RepeatButton Command="Slider.DecreaseLarge">
+          <RepeatButton.Template>
+           <ControlTemplate TargetType="RepeatButton">
+            <Border Height="6" CornerRadius="3,0,0,3" Background="{StaticResource AccentLime}"/>
+           </ControlTemplate>
+          </RepeatButton.Template>
+         </RepeatButton>
+        </Track.DecreaseRepeatButton>
+        <Track.IncreaseRepeatButton>
+         <RepeatButton Command="Slider.IncreaseLarge">
+          <RepeatButton.Template>
+           <ControlTemplate TargetType="RepeatButton">
+            <Border Height="6" Background="Transparent"/>
+           </ControlTemplate>
+          </RepeatButton.Template>
+         </RepeatButton>
+        </Track.IncreaseRepeatButton>
+        <Track.Thumb>
+         <Thumb>
+          <Thumb.Template>
+           <ControlTemplate TargetType="Thumb">
+            <Border Width="16" Height="16" CornerRadius="8" Background="#EEFAFF" BorderBrush="#C4FF88" BorderThickness="1.5">
+             <Border.Effect><DropShadowEffect Color="#82F0FF" BlurRadius="8" ShadowDepth="0" Opacity="0.55"/></Border.Effect>
+            </Border>
+           </ControlTemplate>
+          </Thumb.Template>
+         </Thumb>
+        </Track.Thumb>
+       </Track>
+      </Grid>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="ProgressBar">
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="ProgressBar">
+      <Border x:Name="PART_Track" CornerRadius="4" Background="{TemplateBinding Background}" BorderBrush="#40A6DAFF" BorderThickness="0.8" ClipToBounds="True">
+       <Border x:Name="PART_Indicator" CornerRadius="4" HorizontalAlignment="Left" Background="{TemplateBinding Foreground}"/>
+      </Border>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="ScrollBar">
+   <Setter Property="Width" Value="7"/>
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="ScrollBar">
+      <Track x:Name="PART_Track" IsDirectionReversed="True">
+       <Track.Thumb>
+        <Thumb>
+         <Thumb.Template>
+          <ControlTemplate TargetType="Thumb">
+           <Border CornerRadius="4" Background="#48B2DEFF" Margin="1,2"/>
+          </ControlTemplate>
+         </Thumb.Template>
+        </Thumb>
+       </Track.Thumb>
+      </Track>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+ </Window.Resources>
+ <Grid ClipToBounds="True">
+  <Grid x:Name="Backdrop" Panel.ZIndex="0" IsHitTestVisible="False">
+   <Grid.Background>
+    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+     <GradientStop Color="#0D1F3A" Offset="0"/>
+     <GradientStop Color="#091122" Offset=".44"/>
+     <GradientStop Color="#151436" Offset="1"/>
+    </LinearGradientBrush>
+   </Grid.Background>
+   <Ellipse Width="960" Height="780" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-260,-340,0,0">
+    <Ellipse.Fill><RadialGradientBrush><GradientStop Color="#CC1FC2C8" Offset="0"/><GradientStop Color="#56228AA8" Offset=".46"/><GradientStop Color="#001FC2C8" Offset="1"/></RadialGradientBrush></Ellipse.Fill>
+   </Ellipse>
+   <Ellipse Width="920" Height="820" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-250,-280">
+    <Ellipse.Fill><RadialGradientBrush><GradientStop Color="#C47452F0" Offset="0"/><GradientStop Color="#5A4E3CB2" Offset=".48"/><GradientStop Color="#006A4CE0" Offset="1"/></RadialGradientBrush></Ellipse.Fill>
+   </Ellipse>
+   <Ellipse Width="640" Height="520" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="120,120,0,0">
+    <Ellipse.Fill><RadialGradientBrush><GradientStop Color="#567CF59A" Offset="0"/><GradientStop Color="#1D44B0D8" Offset=".55"/><GradientStop Color="#007CF59A" Offset="1"/></RadialGradientBrush></Ellipse.Fill>
+   </Ellipse>
+   <Ellipse Width="540" Height="460" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="-110,0,0,-120">
+    <Ellipse.Fill><RadialGradientBrush><GradientStop Color="#662E7EF2" Offset="0"/><GradientStop Color="#002E7EF2" Offset="1"/></RadialGradientBrush></Ellipse.Fill>
+   </Ellipse>
+   <Border HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Opacity="0.16">
+    <Border.Background>
+     <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+      <GradientStop Color="#00FFFFFF" Offset=".15"/>
+      <GradientStop Color="#AA8DF2FF" Offset=".34"/>
+      <GradientStop Color="#00FFFFFF" Offset=".48"/>
+      <GradientStop Color="#77B99CFF" Offset=".74"/>
+      <GradientStop Color="#00FFFFFF" Offset=".9"/>
+     </LinearGradientBrush>
+    </Border.Background>
+   </Border>
+  </Grid>
+  <Grid Panel.ZIndex="1" Margin="20,14,20,14">
+   <Grid.RowDefinitions><RowDefinition Height="64"/><RowDefinition Height="*"/><RowDefinition Height="42"/></Grid.RowDefinitions>
+   <Border Name="HeaderGlass" Style="{StaticResource Capsule}" Padding="14,0">
+    <Grid>
+     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+      <Border CornerRadius="11" Width="40" Height="40" ClipToBounds="True">
+       <Border.Effect><DropShadowEffect Color="#82F2C8" BlurRadius="14" ShadowDepth="0" Opacity="0.38"/></Border.Effect>
+       <Image x:Name="LogoImg" Width="40" Height="40" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/>
+      </Border>
+      <TextBlock Text="SelfStream" FontSize="22" FontWeight="Bold" VerticalAlignment="Center" Margin="11,0,9,0"/>
+      <TextBlock Text="主播端" Foreground="#D4E5FA" VerticalAlignment="Center" FontSize="14"/>
+      <Border x:Name="Chip" CornerRadius="15" Margin="16,0,0,0" Padding="13,5" Background="#520E2036" BorderBrush="{StaticResource EdgeSubtle}" BorderThickness="1">
+       <TextBlock x:Name="State" Text="●  未开播" Foreground="#E4F0FF" FontWeight="Bold" FontSize="13"/>
+      </Border>
+     </StackPanel>
+     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+      <Border CornerRadius="13" Background="#460C1A2E" BorderBrush="{StaticResource EdgeSubtle}" BorderThickness="1" Padding="12,5" Margin="0,0,12,0" VerticalAlignment="Center">
+       <TextBlock x:Name="Duration" FontFamily="Consolas" FontSize="16" VerticalAlignment="Center" Text="00:00:00" Foreground="#EAF5FF"/>
+      </Border>
+      <Button x:Name="PreviewWeb" Content="看效果" VerticalAlignment="Center" Padding="14,8" Margin="0,0,8,0" ToolTip="用独立「自测预览」身份在浏览器打开直播页，不串朋友昵称"/>
+      <Button x:Name="Copy" Content="复制观看链接" VerticalAlignment="Center" Padding="18,8"/>
+     </StackPanel>
+    </Grid>
+   </Border>
+   <Grid Grid.Row="1" Margin="0,12,0,0">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="2.12*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="1*" MinWidth="292"/></Grid.ColumnDefinitions>
+    <Border Name="SourceGlass" Style="{StaticResource Card}">
+     <Grid>
+      <Grid.RowDefinitions><RowDefinition Height="46"/><RowDefinition Height="44"/><RowDefinition Height="*"/><RowDefinition Height="44"/><RowDefinition Height="140"/></Grid.RowDefinitions>
+      <Grid>
+       <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+        <Button x:Name="Windows" Content="指定窗口" Margin="0,0,8,0" MinHeight="36" Padding="14,6"/>
+        <Button x:Name="Screens" Content="显示器" MinHeight="36" Padding="14,6"/>
+       </StackPanel>
+       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+        <TextBlock Text="清晰度" Foreground="{StaticResource Muted}" VerticalAlignment="Center" FontSize="13" Margin="0,0,7,0"/>
+        <ComboBox Name="Quality" Width="178" Height="34" VerticalContentAlignment="Center" Margin="0,0,14,0" ToolTip="选择输出分辨率与码率（支持 2K 1440p60）。开播前可随时切换。"/>
+        <CheckBox Name="Hdr" Content="HDR 转 SDR" IsChecked="True" VerticalAlignment="Center" ToolTip="为观众保留 HDR 高光层次并输出 SDR 画面。画面异常可取消后对比。"/>
+       </StackPanel>
+      </Grid>
+      <Grid Grid.Row="1" Margin="0,2,0,0">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="74"/><ColumnDefinition Width="92"/></Grid.ColumnDefinitions>
+       <ComboBox Name="Sources" IsEditable="True" IsTextSearchEnabled="True" MaxDropDownHeight="270" VerticalContentAlignment="Center" Height="38" ToolTip="展开选择，或输入窗口名称筛选。点击预览后才采集。"/>
+       <Button Name="Refresh" Content="刷新" Grid.Column="1" Margin="8,0,0,0" Padding="8,5"/>
+       <Button Name="Apply" Content="预览" Grid.Column="2" Margin="8,0,0,0" Padding="8,5"/>
+      </Grid>
+      <Grid Grid.Row="2" Margin="0,12,0,2" Name="Surface">
+       <Border Background="#96050A14" BorderBrush="{StaticResource EdgeSubtle}" BorderThickness="1" CornerRadius="16"/>
+       <StackPanel x:Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center">
+        <TextBlock x:Name="Prompt" Text="选择一个窗口，再点「预览」" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+        <TextBlock Text="不会自动开播 · 开播前请确认清晰度与声音勾选" Margin="0,10,0,0" Foreground="{StaticResource Muted}" HorizontalAlignment="Center"/>
+       </StackPanel>
+       <wfi:WindowsFormsHost Name="CanvasHost" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
+      </Grid>
+      <Grid Grid.Row="3">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+       <TextBlock Name="Current" Text="尚未采集" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="2,0,8,0" FontWeight="SemiBold" Foreground="#EAF4FF"/>
+       <Button Name="Clear" Grid.Column="1" Content="清除来源" Padding="11,4" MinHeight="30" VerticalAlignment="Center" FontSize="12" IsEnabled="False"/>
+      </Grid>
+      <Grid Grid.Row="4">
+       <Grid Margin="0,2,0,0">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="96"/><ColumnDefinition Width="*"/><ColumnDefinition Width="172"/></Grid.ColumnDefinitions>
+        <Grid.RowDefinitions><RowDefinition Height="38"/><RowDefinition Height="38"/><RowDefinition Height="34"/><RowDefinition Height="26"/></Grid.RowDefinitions>
+        <CheckBox Name="Sound" Content="直播声音" ToolTip="直播中也可开关。设备模式包含该设备全部声音，应用模式可能包含同一浏览器其他标签的声音。" VerticalAlignment="Center"/>
+        <ComboBox Name="Outputs" Height="33" VerticalContentAlignment="Center" Grid.Column="1" ToolTip="{Binding SelectedItem,RelativeSource={RelativeSource Self}}"/>
+        <CheckBox Name="Mic" Grid.Row="1" Content="麦克风" VerticalAlignment="Center" IsEnabled="False" ToolTip="记住上次勾选。自动勾选时开播才采集，停播自动释放。"/>
+        <ComboBox Name="Inputs" Height="33" VerticalContentAlignment="Center" Grid.Column="1" Grid.Row="1" ToolTip="{Binding SelectedItem,RelativeSource={RelativeSource Self}}"/>
+        <Button Name="DeviceSettings" Grid.Column="2" Content="Windows 声音设置" Margin="10,2,0,2" Padding="6,4" MinHeight="32" FontSize="12"/>
+        <TextBlock Grid.Row="2" Text="麦克风音量" VerticalAlignment="Center" Foreground="#E4F0FF"/>
+        <Grid Grid.Row="2" Grid.Column="1">
+         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="52"/><ColumnDefinition Width="52"/></Grid.ColumnDefinitions>
+         <Slider Name="MicVolume" Minimum="0" Maximum="200" Value="100" TickFrequency="1" SmallChange="1" LargeChange="10" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True" VerticalAlignment="Center" AutomationProperties.Name="直播麦克风音量" ToolTip="只调直播人声，100% 为原音量。0% 静音，取消勾选可停止采集。"/>
+         <TextBlock Grid.Column="1" Name="MicPercent" Text="100%" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="Consolas" FontSize="13"/>
+         <Button Grid.Column="2" Name="ResetGain" Content="重置" Padding="4,1" FontSize="12" MinHeight="25" Height="26"/>
+        </Grid>
+        <StackPanel Grid.Row="3" Grid.ColumnSpan="2" Orientation="Horizontal" VerticalAlignment="Center">
+         <ProgressBar Name="Level" Minimum="0" Maximum="60" Width="56" Height="8" Foreground="#BEF888" Background="#3A1A2D4A" BorderThickness="0"/>
+         <TextBlock Name="AudioHint" Foreground="{StaticResource Muted}" FontSize="12" Margin="8,0,0,0"/>
+        </StackPanel>
+       </Grid>
+       <Button Name="Live" VerticalAlignment="Bottom" Margin="0,0,0,4" Content="开始直播" HorizontalAlignment="Right" Background="{StaticResource AccentLime}" Foreground="#112119" FontSize="17" FontWeight="Bold" MinWidth="162" Padding="26,11" IsEnabled="False"/>
+      </Grid>
+     </Grid>
+    </Border>
+    <Border Name="ChatGlass" Style="{StaticResource Card}" Grid.Column="2" Padding="14,16,14,14">
+     <Grid>
+      <Grid.RowDefinitions><RowDefinition Height="32"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="50"/></Grid.RowDefinitions>
+      <TextBlock Text="提问与聊天" FontSize="18" FontWeight="Bold" VerticalAlignment="Center"/>
+      <Border HorizontalAlignment="Right" VerticalAlignment="Center" CornerRadius="12" Background="#4610233D" BorderBrush="{StaticResource EdgeSubtle}" BorderThickness="1" Padding="10,3">
+       <TextBlock Name="People" Text="连接中" Foreground="#C4FF86" FontSize="12" FontWeight="SemiBold"/>
+      </Border>
+      <StackPanel Grid.Row="1">
+       <TextBlock Name="ChatState" Text="正在验证主播身份…" FontSize="12" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="0,0,0,4" TextTrimming="CharacterEllipsis"/>
+       <WrapPanel Margin="0,0,0,5">
+        <CheckBox Name="ChatPopup" Content="聊天弹窗" FontSize="11.5" Margin="0,0,12,0" ToolTip="主播端在后台时，收到新消息显示右下角通知。关闭后仍保留聊天和未读计数。"/>
+        <CheckBox Name="PingShow" Content="标点/表情" IsChecked="True" FontSize="11.5" Margin="0,0,8,0" ToolTip="收到标点或表情时，在目标窗口对应位置显示柔和提示（穿透鼠标、不进入直播画面）"/>
+        </WrapPanel>
+       <WrapPanel Margin="0,0,0,5">
+        <CheckBox Name="PingSound" Content="标点静音" FontSize="11.5" Margin="0,0,12,0" ToolTip="仅关闭收到标点的声音"/>
+        <CheckBox Name="FaceMute" Content="表情静音" FontSize="11.5" Margin="0,0,12,0" ToolTip="仅关闭收到表情的声音"/>
+        <CheckBox Name="PresenceSound" Content="进出提示音" FontSize="11.5" ToolTip="直播时，观众加入响升调，离开响降调。忽略自测和短暂重连。"/>
+       </WrapPanel>
+      </StackPanel>
+      <WrapPanel Name="PeerList" Grid.Row="2" Margin="0,2,0,8" Visibility="Collapsed"/>
+      <Border Grid.Row="3" CornerRadius="16" Background="#46081224" BorderBrush="{StaticResource EdgeSubtle}" BorderThickness="1" Padding="10,8">
+       <ScrollViewer Name="ChatScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Name="Messages"><TextBlock TextWrapping="Wrap" Foreground="#B5C7E0" Text="朋友的提问会显示在这里。每个客户端独立身份，不再串昵称。"/></StackPanel>
+       </ScrollViewer>
+      </Border>
+      <Grid Grid.Row="4" Margin="0,10,0,0">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="74"/></Grid.ColumnDefinitions>
+       <TextBox Name="Reply" MaxLength="180" ToolTip="Ctrl+L 聚焦回复，按 Enter 发送" IsEnabled="False"/>
+       <Button Name="Send" Grid.Column="1" Content="回复" Margin="7,0,0,0" Padding="9,4" IsEnabled="False"/>
+      </Grid>
+     </Grid>
+    </Border>
+   </Grid>
+   <Border Name="FooterGlass" Grid.Row="2" Style="{StaticResource Capsule}" CornerRadius="15" Margin="0,8,0,0" Padding="14,0">
+    <Grid>
+     <TextBlock Name="Status" Text="正在初始化 OBS 引擎…" TextTrimming="CharacterEllipsis" Margin="0,0,260,0" Foreground="#E2EEFF" VerticalAlignment="Center" FontSize="13"/>
+     <TextBlock Name="Stats" Text="1080p60 · 6M · AMD · AAC 192 kbps" Foreground="#CCE0FA" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="12"/>
+    </Grid>
+   </Border>
+  </Grid>
+ </Grid>
+</Window>
